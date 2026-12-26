@@ -1,0 +1,182 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public non-PII profile information visible to authenticated FiTriq users.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "fullName": { "type": "string", "description": "Full display name." },
+        "photoUrl": { "type": "string", "description": "Optional remote avatar URL or local marker." },
+        "role": { "type": "string", "enum": ["PASSENGER", "DRIVER", "BOTH"], "description": "User participation role." },
+        "homeGovernorateId": { "type": "string", "description": "Primary Tunisian governorate ID." },
+        "verified": { "type": "boolean", "description": "Verification badge status (server/admin managed)." },
+        "vehicleBrand": { "type": "string", "description": "Optional driver vehicle brand." },
+        "vehicleModel": { "type": "string", "description": "Optional driver vehicle model." },
+        "vehicleColor": { "type": "string", "description": "Optional driver vehicle color." },
+        "vehicleYear": { "type": "integer", "description": "Optional driver vehicle year." },
+        "vehicleAc": { "type": "boolean", "description": "Whether driver vehicle has air conditioning." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "fullName", "role", "homeGovernorateId", "verified", "vehicleAc", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Owner-only PII record isolated from public user profiles.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "email": { "type": "string", "description": "User email address." },
+        "phone": { "type": "string", "description": "Tunisian phone number (+216)." },
+        "vehiclePlate": { "type": "string", "description": "Optional Tunisian license plate." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "email", "phone", "createdAt", "updatedAt"]
+    },
+    "Ride": {
+      "title": "Ride",
+      "description": "Carpooling ride offer connecting two Tunisian governorates.",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string", "description": "UID of the publishing driver." },
+        "driverName": { "type": "string", "description": "Display name of the driver." },
+        "driverPhotoUrl": { "type": "string", "description": "Optional photo URL of the driver." },
+        "driverVerified": { "type": "boolean", "description": "Whether the driver is verified." },
+        "fromGovernorateId": { "type": "string", "description": "Departure governorate ID (1 of 24)." },
+        "toGovernorateId": { "type": "string", "description": "Arrival governorate ID (1 of 24)." },
+        "routeGovernorates": { "type": "array", "description": "2-element list [fromGovernorateId, toGovernorateId] for zone filtering." },
+        "meetingPoint": { "type": "string", "description": "Exact pickup location." },
+        "departureDate": { "type": "string", "description": "Date in YYYY-MM-DD format." },
+        "departureTime": { "type": "string", "description": "Time in HH:mm format." },
+        "seatsTotal": { "type": "integer", "description": "Total seats offered (1-8)." },
+        "seatsAvailable": { "type": "integer", "description": "Remaining available seats (0-8)." },
+        "priceTnd": { "type": "number", "description": "Price per seat in Tunisian Dinars (TND)." },
+        "vehicleInfo": { "type": "string", "description": "Car brand, model and color." },
+        "hasAc": { "type": "boolean", "description": "Air conditioning available." },
+        "allowSmoking": { "type": "boolean", "description": "Smoking allowed inside vehicle." },
+        "luggageSize": { "type": "string", "enum": ["PETIT", "MOYEN", "GRAND"], "description": "Allowed luggage size." },
+        "notes": { "type": "string", "description": "Optional extra trip notes." },
+        "status": { "type": "string", "enum": ["OPEN", "FULL", "COMPLETED", "CANCELLED"], "description": "Lifecycle status of the ride." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["driverId", "driverName", "driverVerified", "fromGovernorateId", "toGovernorateId", "routeGovernorates", "meetingPoint", "departureDate", "departureTime", "seatsTotal", "seatsAvailable", "priceTnd", "vehicleInfo", "hasAc", "allowSmoking", "luggageSize", "status", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Passenger seat reservation request on a ride.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string", "description": "Referenced ride document ID." },
+        "driverId": { "type": "string", "description": "UID of the ride driver." },
+        "driverName": { "type": "string", "description": "Display name of the driver." },
+        "passengerId": { "type": "string", "description": "UID of the requesting passenger." },
+        "passengerName": { "type": "string", "description": "Display name of the passenger." },
+        "fromGovernorateId": { "type": "string", "description": "Departure governorate ID." },
+        "toGovernorateId": { "type": "string", "description": "Arrival governorate ID." },
+        "departureDate": { "type": "string", "description": "Date in YYYY-MM-DD format." },
+        "departureTime": { "type": "string", "description": "Time in HH:mm format." },
+        "seatsRequested": { "type": "integer", "description": "Number of requested seats (1-8)." },
+        "totalPriceTnd": { "type": "number", "description": "Total price in TND." },
+        "note": { "type": "string", "description": "Optional note to the driver." },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "REJECTED", "CANCELLED", "COMPLETED"], "description": "Booking approval status." },
+        "ratedByPassenger": { "type": "boolean", "description": "Whether passenger already submitted a rating." },
+        "memberUids": { "type": "array", "description": "2-element list [passengerId, driverId]." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["rideId", "driverId", "driverName", "passengerId", "passengerName", "fromGovernorateId", "toGovernorateId", "departureDate", "departureTime", "seatsRequested", "totalPriceTnd", "status", "ratedByPassenger", "memberUids", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private chat thread between passenger and driver tied to a ride.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string", "description": "Associated ride ID." },
+        "fromGovernorateId": { "type": "string", "description": "Departure governorate ID." },
+        "toGovernorateId": { "type": "string", "description": "Arrival governorate ID." },
+        "departureDate": { "type": "string", "description": "Ride departure date." },
+        "driverId": { "type": "string", "description": "Driver UID." },
+        "driverName": { "type": "string", "description": "Driver display name." },
+        "passengerId": { "type": "string", "description": "Passenger UID." },
+        "passengerName": { "type": "string", "description": "Passenger display name." },
+        "memberUids": { "type": "array", "description": "2-element list [passengerId, driverId]." },
+        "lastMessageText": { "type": "string", "description": "Preview of the most recent message." },
+        "lastMessageSenderId": { "type": "string", "description": "UID of last message sender." },
+        "lastMessageAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest message." },
+        "unreadCountDriver": { "type": "integer", "description": "Unread messages count for driver." },
+        "unreadCountPassenger": { "type": "integer", "description": "Unread messages count for passenger." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["rideId", "fromGovernorateId", "toGovernorateId", "departureDate", "driverId", "driverName", "passengerId", "passengerName", "memberUids", "lastMessageText", "lastMessageSenderId", "lastMessageAt", "unreadCountDriver", "unreadCountPassenger", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual private message inside a ride conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "description": "Parent conversation ID." },
+        "senderId": { "type": "string", "description": "UID of message sender." },
+        "senderName": { "type": "string", "description": "Display name of sender." },
+        "text": { "type": "string", "description": "Message body." },
+        "memberUids": { "type": "array", "description": "Denormalized [passengerId, driverId] for zero-get() rules." },
+        "readByRecipient": { "type": "boolean", "description": "Whether the other participant read the message." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["conversationId", "senderId", "senderName", "text", "memberUids", "readByRecipient", "createdAt"]
+    },
+    "Rating": {
+      "title": "Rating",
+      "description": "Multi-criteria post-trip rating submitted by passenger for driver.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "description": "Completed booking ID (also document ID)." },
+        "rideId": { "type": "string", "description": "Associated ride ID." },
+        "driverId": { "type": "string", "description": "Rated driver UID." },
+        "passengerId": { "type": "string", "description": "Author passenger UID." },
+        "passengerName": { "type": "string", "description": "Display name of passenger." },
+        "punctuality": { "type": "integer", "description": "Score 1-5." },
+        "safety": { "type": "integer", "description": "Score 1-5." },
+        "cleanliness": { "type": "integer", "description": "Score 1-5." },
+        "communication": { "type": "integer", "description": "Score 1-5." },
+        "overall": { "type": "number", "description": "Average score 1.0-5.0." },
+        "comment": { "type": "string", "description": "Optional written review." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["bookingId", "rideId", "driverId", "passengerId", "passengerName", "punctuality", "safety", "cleanliness", "communication", "overall", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users_public/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public non-PII user profiles."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only private PII records."
+    },
+    "/rides/{rideId}": {
+      "schema": { "$ref": "#/entities/Ride" },
+      "description": "Carpooling rides across all 24 Tunisian governorates."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Seat reservation requests between passengers and drivers."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Private ride-linked chat threads."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time messages inside a conversation."
+    },
+    "/ratings/{ratingId}": {
+      "schema": { "$ref": "#/entities/Rating" },
+      "description": "Immutable driver reviews and multi-criteria ratings."
+    }
+  }
+}

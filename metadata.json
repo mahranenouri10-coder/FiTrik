@@ -1,0 +1,6 @@
+{
+  "name": "FiTriq",
+  "description": "Application de covoiturage en Tunisie couvrant les 24 gouvernorats avec réservations, évaluations et chat en temps réel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

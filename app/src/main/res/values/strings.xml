@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">FiTriq</string>
+    <string name="tagline">Covoiturage dans les 24 gouvernorats de Tunisie</string>
+    <string name="sign_in_google">Continuer avec Google</string>
+    <string name="sign_out">Déconnexion</string>
+    <string name="nav_explore">Trajets</string>
+    <string name="nav_publish">Publier</string>
+    <string name="nav_bookings">Réservations</string>
+    <string name="nav_chat">Messages</string>
+    <string name="nav_profile">Profil</string>
+    <string name="complete_profile_title">Finaliser votre profil</string>
+    <string name="save_profile">Enregistrer le profil</string>
+    <string name="currency_tnd">TND</string>
+    <string name="retry">Réessayer</string>
+    <string name="cancel">Annuler</string>
+    <string name="confirm">Confirmer</string>
+    <string name="close">Fermer</string>
+</resources>
